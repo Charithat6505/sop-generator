@@ -18,25 +18,28 @@ Describe any business process in 2–3 sentences, answer 5 clarifying questions,
 | Export | python-docx |
 | Hosting | Streamlit Community Cloud |
 
-## Test the app
+## 🚀 Live Demo
+
+👉 [Test the App](https://sop-generator-uq87bphsngdpeqovdlhezi.streamlit.app/)
 
 ## ⚙️ Run Locally
 
 ```bash
 git clone https://github.com/Charithat6505/sop-generator.git
 cd sop-generator
-python -m ve# SOP Generator
-
-Turn a two-line description of any business process into a complete, ready-to-share Standard Operating Procedure — no templates, no formatting headaches.
+python -m venv venv
+```
+## SOP Generator
+Turns a two-line description of any business process into a complete, ready-to-share Standard Operating Procedure — no templates, no formatting headaches.
 
 This tool runs a short guided interview to understand your process, then uses an LLM to draft a full SOP document you can download as a Word file.
 
 ## How it works
 
-1. **Describe the process.** Type a short summary of what the process does (2–3 sentences is enough).
-2. **Answer a quick interview.** The app asks five follow-up questions covering who's involved, what tools/systems are used, expected timelines, edge cases, and compliance needs. Each answer feeds into the next question, so the interview adapts as it goes.
-3. **Get your SOP.** The model pulls everything from the conversation together into a structured document.
-4. **Download it.** Export straight to `.docx`, formatted and ready to drop into your company wiki, onboarding folder, or compliance binder.
+1. **Describe the process-** Type a short summary of what the process does (2–3 sentences is enough).
+2. **Answer a quick interview-** The app asks five follow-up questions covering who's involved, what tools/systems are used, expected timelines, edge cases, and compliance needs. Each answer feeds into the next question, so the interview adapts as it goes.
+3. **Get your SOP-** The model pulls everything from the conversation together into a structured document.
+4. **Download it-** Export straight to `.docx`, formatted and ready to drop into your company wiki, onboarding folder, or compliance binder.
 
 ## What's in the final document
 
@@ -65,21 +68,16 @@ venv\Scripts\activate        # Windows
 source venv/bin/activate     # Mac/Linux
 pip install -r requirements.txt
 ```
+Configure Environment Variables
 
-Add your Groq API key:
+Create a `.env` file in the project root directory and add your Groq API key:
 
-```bash
-cp .env.example .env
-```
-
-Open `.env` and set:
-
-```
+```env
 GROQ_API_KEY=your_groq_api_key_here
 ```
 
-(Free keys available at [console.groq.com](https://console.groq.com))
-
+You can get a free API key from Groq Console:
+https://console.groq.com<br>
 Then launch:
 
 ```bash
@@ -105,15 +103,18 @@ The interview isn't a fixed checklist — each question is generated with the pr
 
 Conversation state (answers so far, which question you're on, the generated draft) is held in Streamlit's session state, since the whole script re-runs on every interaction.
 
+## Key Concepts
 
-## Author
+AI-Guided Interview Workflow — The system collects process information through a structured interview, where each question is generated based on previous user responses to ensure comprehensive and relevant data gathering.
 
-**Charitha** — [github.com/Charithat6505](https://github.com/Charithat6505)
-venv\Scripts\activate
-pip install -r requirements.txt
-# Add your GROQ_API_KEY to a .env file
-streamlit run app.py
-```
+Context-Aware SOP Generation — Instead of generating an SOP from a single prompt, the application maintains conversation history and uses it as context to create detailed, accurate, and process-specific SOP documents.
+
+Session State Management — Streamlit's st.session_state is used to preserve interview progress, user responses, current questions, and generated SOPs across application reruns, ensuring a seamless user experience.
+
+Automated Document Creation — The generated SOP is automatically formatted into a professional structure and can be exported as a Microsoft Word (.docx) document for easy sharing and editing.
+
+## 📄 License
+MIT License — free to use and modify.
 
 ## 👤 Author
-**Charitha** — [Charithat6505](https://github.com/Charithat6505)
+**Charitha.T** — [Charithat6505](https://github.com/Charithat6505)
